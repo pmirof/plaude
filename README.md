@@ -1,182 +1,100 @@
-<div align="center">
+# Plaude
 
-# plaude
+A presentation mod for Claude Code in macOS Terminal. Graphite and Porcelain give the native interface a muted dark or light palette with an orange composer border, shaded user messages, and quieter diff backgrounds. A short orange rule separates the welcome from the transcript. Claude Code draws its own name, mascot, animations, composer, Markdown, diffs, and controls.
 
-**Skills y configuración para trabajar con Claude y Claude Code sin pelearse con él.**
+Requires Claude Code **2.1.337** or later. This release was verified on 2.1.337. It runs through the official plugin loader and has no separate runtime or plugin dependencies.
 
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
-![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-d97757)
-![Claude app](https://img.shields.io/badge/Claude%20app-compatible-d97757)
-![Windows | macOS | Linux](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+## Try a local checkout
 
-</div>
-
----
-
-## Por qué existe
-
-Claude escribe bien, pero sin guía acaba metiendo comentarios que no hacen falta, abstracciones que nadie pidió, diseños que gritan "esto lo ha hecho una IA" y un "listo" que no ha comprobado nadie.
-
-**plaude** junta las skills que uso a diario para evitar eso. Algunas son mías y otras son de gente que lo hace mejor que yo. La idea es que cubran todo el ciclo (preguntar, diseñar, programar, limpiar, asegurar y probar) **sin que dos skills hagan lo mismo**.
-
-## Sobre el nombre
-
-El nombre viene de Carlos, compañero de trabajo, que empezó a llamarme Plaude por tener siempre Claude abierto. Empezó como broma y se quedó. **plaude** va por él.
-
----
-
-## Cómo está montado
-
-Una regla: **una necesidad, una skill**.
-
-- **Si alguien ya lo ha resuelto bien**, se usa su skill y se instala desde su repo, con la licencia de su autor.
-- **Si lo que existe no encaja**, porque es demasiado genérico o no sabe nada de PHP, WordPress o catalán, hay una skill propia.
-
-### Qué cubre cada una
-
-| Fase | Skill | Origen |
-|---|---|---|
-| Entender qué hay que hacer | [`grill-me`](skills/grill-me/SKILL.md) | **plaude** |
-| No complicar las cosas | `karpathy-guidelines` | externa |
-| Dirección visual | `frontend-design` | externa (oficial de Anthropic) |
-| Consulta de estilos, paletas y tipografías | `ui-ux-pro-max` | externa opcional |
-| Referencias visuales y movimiento | [`no-ai-look`](skills/no-ai-look/SKILL.md) | **plaude** |
-| Implementación frontend y compatibilidad entre navegadores | `modern-web-guidance` | externa (Google Chrome) |
-| Detectar herramientas y versiones de un proyecto WordPress | `wp-project-triage` | externa (WordPress) |
-| Arquitectura y ciclo de vida de plugins | `wp-plugin-development` | externa (WordPress) |
-| Desarrollo de bloques y temas de bloques | `wp-block-development`, `wp-block-themes` | externas opcionales (WordPress) |
-| Limpiar código generado por IA | [`deslop-safe`](skills/deslop-safe/SKILL.md) | **plaude** |
-| Revisión de código y seguridad de los cambios | `code-review`, `security-review` | nativas de Claude Code |
-| Escaneos de seguridad (CodeQL, Semgrep) | `static-analysis` | externa (Trail of Bits) |
-| Seguridad PHP y WordPress | [`wordpress-hardening`](skills/wordpress-hardening/SKILL.md) | **plaude** |
-| Comprobaciones puntuales en el navegador | `webapp-testing` | externa (oficial de Anthropic) |
-| Levantar un WordPress desechable | `wp-playground` | externa (WordPress) |
-| Escribir pruebas automatizadas de WordPress | [`wordpress-testing`](skills/wordpress-testing/SKILL.md) | **plaude** |
-| Revisión antes de producción | [`preflight-check`](skills/preflight-check/SKILL.md) | **plaude** |
-| Textos en catalán y castellano | [`copywriter-ca-es`](skills/copywriter-ca-es/SKILL.md) | **plaude** |
-
----
-
-## Las skills de plaude
-
-### `grill-me`
-Antes de programar, pregunta una cosa cada vez y propone siempre una respuesta recomendada, hasta aclarar las decisiones importantes. Lo que puede averiguar leyendo el código no lo pregunta. Termina con un resumen y pasa al plan.
-
-**Por qué propia:** parte de la idea de la `grill-me` de Matt Pocock, pero aquella ya solo delega en otra skill y Claude no puede lanzarla por su cuenta. Esta funciona sola y Claude la usa sin que haya que pedírselo.
-
-### `deslop-safe`
-Repasa el código que ha escrito la IA y quita lo que sobra: comentarios que repiten el código, `try/catch` que no hacen nada, clases que se usan una vez, logs olvidados, mensajes de error con emojis. No toca el comportamiento.
-
-**Por qué propia:** las versiones públicas (deslop y similares) están bien, pero no saben que en WordPress un nonce o un `esc_html` no son "código defensivo innecesario". Esta sí lo sabe, y no se carga la seguridad por limpiar.
-
-### `no-ai-look`
-Ayuda a encontrar referencias concretas y a decidir cómo animar con criterio. En una interfaz existente, parte de su marca y componentes y revisa los cambios con contenido real en móvil y escritorio.
-
-**Por qué propia:** reúne mis referencias visuales y los criterios de movimiento que uso para decidir cuándo basta CSS y cuándo hace falta algo más.
-
-### `wordpress-hardening`
-Reglas concretas para PHP y WordPress sobre validación, escapado, nonces, permisos, consultas, subidas de archivos, sesiones y dependencias. Sirve para escribir código y para auditarlo con los controles de OWASP ASVS que apliquen. El informe ordena los hallazgos por gravedad.
-
-**Por qué propia:** las de Trail of Bits son muy buenas pero genéricas. Esta conoce las funciones de WordPress por su nombre.
-
-### `wordpress-testing`
-
-Ayuda a dejar una regresión reproducible en el proyecto. Usa PHPUnit con WordPress para comprobar hooks, permisos, guardado y migraciones, y Playwright para recorridos que necesitan un navegador.
-
-### `preflight-check`
-La última revisión antes de subir. Comprueba que funciona (con pruebas reales, no a ojo), la seguridad, el rendimiento, la accesibilidad, el SEO, la limpieza y el plan de despliegue. Llama a las demás skills cuando las necesita y termina con un veredicto:
-
-- 🟢 Listo para producción
-- 🟡 Listo con avisos
-- 🔴 No listo
-
-Nunca da 🟢 si algo no se ha podido comprobar.
-
-**Por qué propia:** no hay ninguna pública que junte todo esto con un veredicto claro al final.
-
-### `copywriter-ca-es`
-Textos para webs, avisos, emails y redes, en catalán y castellano. Cada idioma se escribe como lo haría alguien que lo habla, no traducido uno del otro. Tiene vetadas las frases típicas de IA ("en el mundo actual", "lleva tu negocio al siguiente nivel"…).
-
-**Por qué propia:** nadie va a publicar una skill para escribir en catalán como se habla aquí.
-
----
-
-## Instalación
-
-### Claude Code
-
-Clonar el repo y ejecutar el instalador. El instalador:
-
-- Enlaza cada skill en `~/.claude/skills/`. No las copia, así que un `git pull` las actualiza.
-- Añade el `CLAUDE.md` del repo al `~/.claude/CLAUDE.md` global.
-- Hace copia de seguridad de cualquier archivo existente con el mismo nombre.
-
-**macOS / Linux**
-```bash
-git clone https://github.com/pmirof/plaude.git
-cd plaude
-bash instalar-mac.sh
+```sh
+cd ~/Developer/plaude
+claude --plugin-dir ./plugins/plaude
 ```
 
-**Windows (PowerShell)**
-```powershell
-git clone https://github.com/pmirof/plaude.git
-cd plaude
-.\instalar-windows.ps1
+Look for the short orange rule under the welcome. Run `/plaude` to check the layout and palette setting. Open `/theme` and choose **Graphite** for a dark Terminal profile or **Porcelain** for a light profile. Claude Code saves the palette selection.
+
+`--plugin-dir` loads Plaude for that launch. If you start Claude Code normally before installing Plaude, the saved palette can still point to a palette the session cannot load. To end a preview, first run `/plaude off` or restore your previous palette in `/theme`, then exit the session.
+
+## Install from a local checkout
+
+Back up any existing Claude Code settings and plugin registry before installing into your everyday profile.
+
+```sh
+(
+  set -eu
+  cd ~/Developer/plaude
+  claude_profile_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+  backup="$(mktemp -d "${TMPDIR:-/tmp}/plaude-config.XXXXXXXX")"
+  for file in settings.json plugins/installed_plugins.json plugins/known_marketplaces.json; do
+    if [ -f "$claude_profile_dir/$file" ]; then
+      cp -p "$claude_profile_dir/$file" "$backup/${file##*/}"
+    fi
+  done
+  printf 'Configuration backup saved to %s\n' "$backup"
+  claude plugin marketplace add "$PWD"
+  claude plugin install plaude@plaude
+)
 ```
 
-> [!TIP]
-> En Windows conviene activar el **Modo de desarrollador** (Configuración → "desarrollador") para que el instalador pueda crear enlaces sin permisos de administrador. Sin él, las skills se copian y hay que volver a ejecutar el instalador después de cada `git pull`.
+Restart Claude Code and select a palette through `/theme`.
 
-Para comprobar la instalación: abrir Claude Code, ejecutar `/memory` (debe aparecer el `CLAUDE.md`) y preguntar qué skills tiene disponibles.
+## Install from GitHub
 
-### Skills externas
+Once the marketplace files are available in the repository’s default branch, run this inside Claude Code.
 
-Se instalan por separado desde su autor original. Los comandos están en [EXTERNAS.md](EXTERNAS.md).
-
-### App de Claude (web, escritorio, móvil)
-
-Comprimir la carpeta de la skill (por ejemplo `skills/preflight-check/`) en un ZIP y subirla en la configuración de Claude, en el apartado de skills. Queda guardada en la cuenta y disponible en todos los dispositivos.
-
----
-
-## Estructura
-
-```
-plaude/
-├── CLAUDE.md               instrucciones globales
-├── EXTERNAS.md             skills de terceros y cómo instalarlas
-├── skills/
-│   ├── copywriter-ca-es/
-│   ├── deslop-safe/
-│   ├── grill-me/
-│   ├── no-ai-look/
-│   ├── preflight-check/
-│   ├── wordpress-hardening/
-│   └── wordpress-testing/
-├── instalar-mac.sh
-├── instalar-windows.ps1
-└── LICENSE
+```text
+/plugin install plaude --marketplace pmirof/plaude
 ```
 
-## Personalización
+The shell equivalent is:
 
-El `CLAUDE.md` está escrito para un flujo concreto: castellano, PHP y WordPress, y textos en catalán. Lo recomendable es hacer un fork, adaptarlo y quitar las skills que no se usen. Con pocas skills bien escogidas, Claude acierta más que con veinte.
+```sh
+claude plugin marketplace add pmirof/plaude
+claude plugin install plaude@plaude
+```
 
-## Contribuir
+Use one marketplace source at a time. Both paths register the same marketplace name, `plaude`.
 
-Issues y PRs bienvenidos, sobre todo si una skill falla en un caso concreto. Única condición: que una skill nueva no se solape con otra que ya exista.
+## Configure
 
-## Créditos
+| Command | Result |
+| --- | --- |
+| `/plaude` | Shows the active layout, palette setting, and available commands. |
+| `/plaude compact` | Uses native spacing and keeps your palette. |
+| `/plaude reset` | Restores the default spacing and keeps your palette. |
+| `/plaude off` | Disables Plaude spacing and switches to native Auto if a Plaude palette is active. It preserves any other palette. |
+| `/plaude auto` | Selects Claude Code’s native Auto palette and keeps the existing layout. |
 
-- **Pau**, autor de **plaude**.
-- **Carlos**, por el nombre.
-- **Claude**, que ayudó a escribir las skills y, de paso, este README.
-- [Matt Pocock](https://github.com/mattpocock/skills), por la idea de `grill-me`.
-- [forrestchang](https://github.com/forrestchang/andrej-karpathy-skills) (a partir de las ideas de Andrej Karpathy), [Anthropic](https://github.com/anthropics/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) y [Trail of Bits](https://github.com/trailofbits/skills), por las skills externas.
-- [Google Chrome y colaboradores](https://github.com/GoogleChrome/modern-web-guidance), por `modern-web-guidance`.
-- [WordPress y sus colaboradores](https://github.com/WordPress/agent-skills), por las skills oficiales de WordPress.
+Layout is saved in the plugin’s store. Palette selection is saved by Claude Code. The native picker is the supported way to select Graphite and Porcelain. Native Auto follows the terminal’s detected appearance and uses Claude Code’s built-in colors.
 
-## Licencia
+## Update or uninstall
 
-[MIT](LICENSE) para todo lo que hay en este repo. Las skills externas tienen la licencia de sus autores.
+To update, refresh the marketplace and the plugin, then restart Claude Code. For a local checkout, update its files first.
+
+```sh
+claude plugin marketplace update plaude
+claude plugin update plaude@plaude
+```
+
+An in-place local installation reads the checkout directly. Start a new session or run `/reload-plugins` after updating those files.
+
+To remove Plaude, select your preferred native or third-party palette through `/theme` and then run:
+
+```sh
+claude plugin uninstall plaude@plaude
+claude plugin marketplace remove plaude
+```
+
+Restart Claude Code. Skip the marketplace removal if you still use anything else from it.
+
+## Development
+
+```sh
+claude plugin validate --strict .
+claude plugin validate --strict ./plugins/plaude
+claude plugin test ./plugins/plaude
+```
+
+The plugin loads TypeScript directly. An interactive `--plugin-dir` launch generates the installed build’s declarations under `.claude-plugin/types/` in the plugin folder. Tests use Claude Code’s own mod test runner.
+
+See [compatibility and verification](docs/compatibility.md), the [original Spanish skills guide](docs/skills.es.md), and the [MIT license](LICENSE).

@@ -1,0 +1,8 @@
+{
+  "name": "plaude",
+  "owner": { "name": "Pau" },
+  "metadata": { "description": "Native terminal appearance for Claude Code." },
+  "plugins": [
+    { "name": "plaude", "source": "./plugins/plaude" }
+  ]
+}

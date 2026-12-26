@@ -1,0 +1,26 @@
+{
+  "name": "Porcelain",
+  "base": "light",
+  "overrides": {
+    "text": "#252321",
+    "inactive": "#66605b",
+    "inactiveShimmer": "#504943",
+    "subtle": "#d2c8bf",
+    "promptBorder": "ansi256(131)",
+    "promptBorderShimmer": "ansi256(130)",
+    "userMessageBackground": "ansi256(253)",
+    "userMessageBackgroundHover": "ansi256(252)",
+    "briefLabelYou": "#665a51",
+    "briefLabelClaude": "#a4472e",
+    "success": "#32694c",
+    "error": "#a0353d",
+    "warning": "#865418",
+    "warningShimmer": "#67401a",
+    "diffAdded": "#e4eee6",
+    "diffAddedWord": "#cbded0",
+    "diffAddedDimmed": "#e8ebe6",
+    "diffRemoved": "#f3e3e1",
+    "diffRemovedWord": "#ead0cb",
+    "diffRemovedDimmed": "#f0e9e7"
+  }
+}

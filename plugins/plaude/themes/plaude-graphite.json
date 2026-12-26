@@ -1,0 +1,26 @@
+{
+  "name": "Graphite",
+  "base": "dark",
+  "overrides": {
+    "text": "#ece8e3",
+    "inactive": "#a7a099",
+    "inactiveShimmer": "#c7c0b9",
+    "subtle": "#4d4946",
+    "promptBorder": "ansi256(173)",
+    "promptBorderShimmer": "ansi256(216)",
+    "userMessageBackground": "ansi256(238)",
+    "userMessageBackgroundHover": "ansi256(240)",
+    "briefLabelYou": "#c2b9af",
+    "briefLabelClaude": "#da896d",
+    "success": "#8fba9f",
+    "error": "#f0a09c",
+    "warning": "#e6bb77",
+    "warningShimmer": "#f2d5a5",
+    "diffAdded": "#25392f",
+    "diffAddedWord": "#3c5344",
+    "diffAddedDimmed": "#2b312c",
+    "diffRemoved": "#452d2e",
+    "diffRemovedWord": "#644041",
+    "diffRemovedDimmed": "#352c2c"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "plaude",
+  "version": "0.1.1",
+  "description": "Warm accent colors and clearer transcript spacing for the native Claude Code terminal interface.",
+  "author": { "name": "Pau" },
+  "repository": "https://github.com/pmirof/plaude",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
