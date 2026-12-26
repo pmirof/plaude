@@ -28,7 +28,7 @@ Regla: una necesidad, una skill.
 | Limpiar código de IA | [`deslop-safe`](skills/deslop-safe/SKILL.md) | propia |
 | Seguridad PHP y WordPress | [`wordpress-hardening`](skills/wordpress-hardening/SKILL.md) | propia |
 | Pruebas de WordPress | [`wordpress-testing`](skills/wordpress-testing/SKILL.md) | propia |
-| Desarrollo WordPress | `wp-*` | externas (pendiente de decidir) |
+| Desarrollo WordPress | `wp-*` | externas (se usan en el trabajo y el blog) |
 | Probar en navegador | `webapp-testing` | externa |
 | Escaneos de seguridad | `static-analysis` | plugin |
 | Antes de subir web o servidor | [`preflight-check`](skills/preflight-check/SKILL.md) | propia |

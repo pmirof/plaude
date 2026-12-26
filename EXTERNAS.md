@@ -31,7 +31,7 @@ Para probar en navegador, empieza por la suite del proyecto. Usa `webapp-testing
 | **automodel** | Elige el modelo de cada conversación | pendiente de decidir |
 | **UsageBar** | Medidor de uso | pendiente de decidir |
 
-Los tres pendientes son de terceros y ejecutan código propio en las sesiones. Las skills de WordPress también están pendientes de decidir.
+Los tres pendientes son de terceros y ejecutan código propio en las sesiones. Las skills de WordPress se quedan.
 
 Retiradas: `frontend-design`, `ui-ux-pro-max` y `design-taste-frontend`, porque se pisaban con `impeccable`.
 
