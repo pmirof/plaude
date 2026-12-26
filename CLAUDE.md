@@ -11,6 +11,13 @@
 - Cambios pequeños y obvios: hazlos directamente.
 - No des nada por terminado sin comprobarlo (tests, navegador, ejecutar el script).
 - Antes de subir a producción: skill `preflight-check`.
+- Antes de publicar en App Store o Google Play: skill `app-release-check` (no `preflight-check`, que es para web y servidor).
+
+## Proyectos web
+- En mis proyectos web, la rama `main` es producción: al cambiar `main`, el servidor descarga y reconstruye solo. No muevas el hosting a GitHub.
+- Trabaja en una rama, abre un pull request y fusiona solo si las comprobaciones pasan.
+- Ten siempre una forma de volver a la versión anterior.
+- Si un proyecto aún no está montado así, propónmelo.
 
 ## Código
 - Simple antes que ingenioso. Nada de abstracciones "por si acaso".
@@ -22,4 +29,6 @@
 
 ## Diseño
 - Empieza por la marca, los componentes y los tokens del proyecto. En temas de bloques, revisa `theme.json` y los patrones existentes.
-- Usa `frontend-design` para definir la dirección visual. Recurre a `no-ai-look` cuando hagan falta referencias, criterio de movimiento o una revisión visual. Consulta `ui-ux-pro-max` para explorar opciones de tipografía, color y estilo.
+- Usa `impeccable` como skill principal para diseñar, revisar y pulir interfaces.
+- Usa `emil-design-eng` para animaciones y detalles de interacción.
+- Usa `no-ai-look` solo para buscar referencias visuales.

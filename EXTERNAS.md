@@ -5,9 +5,9 @@ Cada skill se instala desde el repositorio de su autor y conserva su licencia.
 | Skill | Para qué | Autor / repo |
 |---|---|---|
 | **karpathy-guidelines** | Evita la sobreingeniería y los cambios innecesarios | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) |
-| **frontend-design** | Principios de diseño de interfaces (oficial) | [anthropics/skills](https://github.com/anthropics/skills) |
+| **impeccable** | Skill principal de diseño de interfaces | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
+| **emil-design-eng** | Animaciones y detalles de interacción | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | **webapp-testing** | Comprobaciones puntuales en navegador con Playwright (oficial) | [anthropics/skills](https://github.com/anthropics/skills) |
-| **ui-ux-pro-max** | Catálogo opcional de estilos, paletas y tipografías | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | **modern-web-guidance** | Guías de HTML, CSS y JavaScript con datos de compatibilidad y alternativas para navegadores sin soporte | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
 | **static-analysis** | Escaneos de seguridad con CodeQL y Semgrep | [trailofbits/skills](https://github.com/trailofbits/skills) |
 | **wp-project-triage** | Detecta el tipo de proyecto, herramientas y versiones para las skills de WordPress | [WordPress/agent-skills](https://github.com/WordPress/agent-skills) |
@@ -20,13 +20,29 @@ Claude Code incluye `/code-review`, `/security-review`, `/simplify`, `/run`, `/v
 
 Para probar en navegador, empieza por la suite del proyecto. Usa `webapp-testing` para comprobaciones puntuales y espera una condición observable con aserciones de Playwright. [Buenas prácticas de Playwright](https://playwright.dev/docs/best-practices)
 
+## Plugins
+
+| Plugin | Para qué | Estado |
+|---|---|---|
+| **static-analysis** | Seguridad con CodeQL y Semgrep | se queda |
+| **modern-web-guidance** | Guías web actuales | se queda |
+| **swift-lsp** | Ayuda de código para Swift | se queda |
+| **cc-prompt-enhance-mod** | Botón para mejorar el prompt | pendiente de decidir |
+| **automodel** | Elige el modelo de cada conversación | pendiente de decidir |
+| **UsageBar** | Medidor de uso | pendiente de decidir |
+
+Los tres pendientes son de terceros y ejecutan código propio en las sesiones. Las skills de WordPress también están pendientes de decidir.
+
+Retiradas: `frontend-design`, `ui-ux-pro-max` y `design-taste-frontend`, porque se pisaban con `impeccable`.
+
 ## Instalación (Claude Code, una vez por ordenador)
 
 En una terminal, **desde la carpeta de usuario** (no dentro de un proyecto):
 ```bash
 cd ~
 npx skills add https://github.com/forrestchang/andrej-karpathy-skills --skill karpathy-guidelines -a claude-code -g -y
-npx skills add anthropics/skills --skill frontend-design -a claude-code -g -y
+npx skills add pbakaus/impeccable --skill impeccable -a claude-code -g -y
+npx skills add emilkowalski/skills --skill emil-design-eng -a claude-code -g -y
 npx skills add anthropics/skills --skill webapp-testing -a claude-code -g -y
 npx skills add WordPress/agent-skills --skill wp-project-triage wp-plugin-development wp-playground -a claude-code -g -y
 ```
@@ -36,10 +52,9 @@ npx skills add WordPress/agent-skills --skill wp-project-triage wp-plugin-develo
 
 `wp-plugin-development` usa el detector de `wp-project-triage`. Las guías oficiales tienen como objetivo WordPress 7.0 o posterior. Comprueba las APIs y el esquema disponibles si el proyecto soporta versiones anteriores. Playground CLI requiere Node.js 20.18 o posterior. [WordPress Agent Skills](https://github.com/WordPress/agent-skills) · [Playground CLI](https://developer.wordpress.org/playground/developers/local-development/wp-playground-cli/#requirements)
 
-Para consultar catálogos de diseño o trabajar con el editor de bloques, elige el comando que corresponda.
+Para trabajar con el editor de bloques, elige el comando que corresponda.
 
 ```bash
-npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -a claude-code -g -y
 npx skills add WordPress/agent-skills --skill wp-block-development -a claude-code -g -y
 npx skills add WordPress/agent-skills --skill wp-block-themes -a claude-code -g -y
 ```
